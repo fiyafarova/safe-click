@@ -14,6 +14,7 @@
 }
 html{font-size:18px}
 html.senior{font-size:22px;--btn:60px}
+html.child{font-size:20px;--btn:56px}
 *{box-sizing:border-box}
 body{margin:0;background:var(--surface);color:var(--on);line-height:1.55;
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -52,12 +53,18 @@ a.item h2{margin-bottom:.1rem}
 .btn.sel{background:var(--primary-c);color:var(--on-primary-c);border-color:var(--primary)}
 .icon-btn{min-height:var(--btn);min-width:var(--btn);border-radius:16px;background:var(--card);color:var(--on);border:1px solid var(--outline);display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .icon-btn:hover{background:var(--muted)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.6rem}
+.grid2>.btn{padding-left:.5rem;padding-right:.5rem;overflow-wrap:anywhere}
 .list{list-style:none;margin:0;padding:.8rem 0 0;border-top:1px solid var(--outline);display:flex;flex-direction:column;gap:.6rem}
 .list li{display:flex;gap:.6rem;align-items:center}
 .list .ico{color:var(--primary);width:1.3rem;height:1.3rem}
 .info{background:var(--primary-c);color:var(--on-primary-c);border:1px solid var(--primary);border-radius:20px;padding:1rem;display:flex;gap:.7rem;align-items:flex-start}
 .info .ico{color:var(--primary)}
+.info.good{background:#F0FDF4;border-color:#166534;color:#14532D}
+.info.good .ico{color:#166534}
+.info.warn{background:#FFF7ED;border-color:#C2410C;color:#7C2D12}
+.info.warn .ico{color:#C2410C}
+.fblab{font-weight:700;font-size:.9rem}
 .msg{background:var(--muted);border-radius:16px;padding:1rem}
 mark{background:var(--flag-c);color:var(--on-flag-c);padding:0 .2rem;border-radius:6px;font-weight:600}
 .flag{background:var(--flag-c);color:var(--on-flag-c);border:2px solid var(--flag);border-radius:16px;padding:.9rem;display:flex;flex-direction:column;gap:.3rem}
@@ -76,6 +83,7 @@ nav.bottom .ico{width:1.4rem;height:1.4rem}
 footer.foot{border-top:1px solid var(--outline);padding-top:.9rem;text-align:center;color:var(--on-var)}
 .verified{background:var(--primary-c);color:var(--on-primary-c);border:1px solid var(--primary);border-radius:20px;padding:1.1rem;display:flex;flex-direction:column;gap:.5rem}
 .verified .ph{font-size:1.2rem;font-weight:700}
+.verified a{color:var(--on-primary-c);text-decoration:underline;display:inline-block;padding:.4rem 0}
 dialog,.overlay{}
 .overlay{position:fixed;inset:0;background:rgba(27,42,65,.45);display:flex;align-items:center;justify-content:center;padding:1.1rem;z-index:50}
 .overlay[hidden]{display:none}
@@ -85,6 +93,24 @@ dialog,.overlay{}
 h1:focus{outline:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:no-preference){.btn,a.item,.choice{transition:background-color .15s ease-out,border-color .15s ease-out}}
+
+@media (min-width:900px){
+ .app{max-width:62rem}
+ .pad{padding:1.5rem 2rem 2.5rem}
+ h1{font-size:1.8rem}
+ .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;align-items:stretch}
+ .g2{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+ .narrow{max-width:36rem;margin-left:auto;margin-right:auto;width:100%}
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2rem;align-items:start}
+ .two>.span{grid-column:1/-1}
+ nav.bottom{max-width:30rem;width:calc(100% - 2rem);margin:0 auto 1rem;border:1px solid var(--outline);border-radius:20px;box-shadow:0 4px 16px rgba(27,42,65,.12)}
+}
+.span{}
+.narrow{}
+.brand{white-space:nowrap}
+nav.bottom a{font-size:.8rem;line-height:1.2;text-align:center}
+header.top{flex-wrap:wrap}
+.lang button{min-width:2.5rem}
 </style>
 </head>
 <body>
@@ -117,6 +143,7 @@ trash:'<path d="M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 
 stop:'<circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/>',
 camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
 lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+warn:'<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/>',
 verified:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>'
 };
 function ic(n,cls){return '<svg class="ico '+(cls||'')+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+P[n]+'</svg>';}
@@ -128,11 +155,11 @@ ru:{
  m1:['Для себя','Для взрослых и студентов'],m2:['Для ребёнка','Возраст 10–12 лет, простые примеры'],m3:['Для пожилого человека','Крупный текст и большие кнопки'],
  foot:'Открытый проект для жителей Казахстана',langLabel:'Выбор языка',back:'Назад',
  privT:'Ваша приватность под защитой',privS:'Перед началом коротко расскажем, как мы бережём ваши данные.',
- privMain:'Мы не собираем ваше имя, email, номер телефона или местоположение и не отслеживаем вас.',
+ privMain:'Мы ничего о вас не собираем. Если хотите, прогресс сохранится только на этом устройстве.',
  p1:'Без аккаунтов и паролей',p2:'Без рекламы и всплывающих окон',p3:'Прогресс хранится только на этом устройстве',
  saveQ:'Сохранять мой прогресс на этом устройстве?',yes:'Да, сохранять',no:'Нет, не сохранять',
  yesMsg:'Прогресс будет сохраняться только на этом устройстве.',noMsg:'Хорошо, мы ничего не сохраняем. Все сценарии работают как обычно.',
- cont:'Продолжить',more:'Узнать больше',lmT:'Как это работает',
+ cont:'Продолжить',fbGood:'Безопасный выбор',fbRisk:'Рискованный выбор',noPick:'Если ничего не выбрать, мы ничего не сохраним.',more:'Узнать больше',lmT:'Как это работает',
  lmB:'Отметки о просмотренных сценариях сохраняются только в памяти вашего браузера, если вы ответили «Да». Вы можете удалить их одной кнопкой в разделе «Мои данные».',
  listT:'Короткие сценарии',listS:'Выберите любую ситуацию и посмотрите, на что обращать внимание.',
  childNote:'Совет: посмотрите сценарии вместе со взрослым. Если что-то кажется странным, сначала расскажите ему.',
@@ -141,9 +168,9 @@ ru:{
  nav:['Сценарии','Что делать','Мои данные'],navLabel:'Основная навигация',sample:'Пример сообщения',
  todoT:'Что делать и куда сообщить',todoS:'Три простых шага, если вы столкнулись с обманом.',
  st:[['1. Прекратите разговор','Положите трубку или закройте чат. Не переходите по ссылкам.'],['2. Проверьте счета','Позвоните в ваш банк по номеру на обратной стороне карты.'],['3. Сохраните переписку','Сделайте снимок экрана и передайте его при обращении.']],
- vcT:'Проверенный контакт',vcN:'Здесь размещается официальный номер или ссылка службы поддержки в Казахстане.',toData:'Итог и мои данные',
+ vcT:'Проверенный контакт',vcN:'Если вы стали жертвой мошенников, сообщите в полицию.',vcPol:'Полиция',vcOn:'Заявление онлайн',toData:'Итог и мои данные',
  dataT:'Итог и мои данные',
- sumSaved:'Вы просмотрели {n} из {t} сценариев. Эти данные хранятся только на этом устройстве.',
+ sumSaved:'Вы просмотрели {n} из {t} сценариев.',dStored:'Хранится только на этом устройстве.',dNone:'Мы ничего не сохраняем.',
  sumNot:'Вы просмотрели {n} из {t} сценариев. Мы ничего не сохраняем: счётчик исчезнет, когда вы закроете страницу.',
  sumNote:'Мы ничего не отправляем на сервер. Вы можете удалить данные в любой момент.',
  backList:'Вернуться к сценариям',del:'Удалить мои данные на этом устройстве',
@@ -156,11 +183,11 @@ kz:{
  m1:['Өзім үшін','Ересектер мен студенттерге арналған'],m2:['Балам үшін','10–12 жас, қарапайым мысалдар'],m3:['Егде жастағы адам үшін','Ірі мәтін және үлкен батырмалар'],
  foot:'Қазақстан тұрғындарына арналған ашық жоба',langLabel:'Тілді таңдау',back:'Артқа',
  privT:'Құпиялылығыңыз қорғалған',privS:'Бастамас бұрын деректеріңізді қалай сақтайтынымызды қысқаша айтамыз.',
- privMain:'Біз атыңызды, email, телефон нөміріңізді немесе орналасқан жеріңізді жинамаймыз және сізді бақыламаймыз.',
+ privMain:'Біз сіз туралы ештеңе жинамаймыз. Қаласаңыз, нәтиже тек осы құрылғыда сақталады.',
  p1:'Тіркелусіз және құпиясөзсіз',p2:'Жарнамасыз және қалқымалы терезесіз',p3:'Нәтиже тек осы құрылғыда сақталады',
  saveQ:'Нәтижемді осы құрылғыда сақтау керек пе?',yes:'Иә, сақтау',no:'Жоқ, сақтамау',
  yesMsg:'Нәтиже тек осы құрылғыда сақталады.',noMsg:'Жақсы, ештеңе сақтамаймыз. Барлық жағдайлар әдеттегідей жұмыс істейді.',
- cont:'Жалғастыру',more:'Толығырақ білу',lmT:'Бұл қалай жұмыс істейді',
+ cont:'Жалғастыру',fbGood:'Қауіпсіз таңдау',fbRisk:'Қауіпті таңдау',noPick:'Ештеңе таңдамасаңыз, біз ештеңе сақтамаймыз.',more:'Толығырақ білу',lmT:'Бұл қалай жұмыс істейді',
  lmB:'«Иә» десеңіз, қаралған жағдайлар туралы белгі тек браузеріңіздің жадында сақталады. Оны «Менің деректерім» бөлімінде бір батырмамен өшіре аласыз.',
  listT:'Қысқа жағдайлар',listS:'Кез келген жағдайды таңдап, неге назар аудару керегін көріңіз.',
  childNote:'Кеңес: жағдайларды ересек адаммен бірге қараңыз. Бір нәрсе біртүрлі көрінсе, алдымен оған айтыңыз.',
@@ -169,9 +196,9 @@ kz:{
  nav:['Жағдайлар','Не істеу керек','Деректерім'],navLabel:'Негізгі навигация',sample:'Хабарламаның үлгісі',
  todoT:'Не істеу керек және қайда хабарлау',todoS:'Алаяқтыққа тап болсаңыз, үш қарапайым қадам жасаңыз.',
  st:[['1. Сөйлесуді тоқтатыңыз','Тұтқаны қойыңыз немесе чатты жабыңыз. Сілтемелерге өтпеңіз.'],['2. Шоттарыңызды тексеріңіз','Картаның артқы жағындағы нөмір бойынша банкке хабарласыңыз.'],['3. Хат алмасуды сақтаңыз','Экран суретін түсіріп, өтініш бергенде көрсетіңіз.']],
- vcT:'Тексерілген байланыс',vcN:'Мұнда Қазақстандағы ресми қолдау нөмірі немесе сілтемесі көрсетіледі.',toData:'Нәтиже және менің деректерім',
+ vcT:'Тексерілген байланыс',vcN:'Алаяқтардың құрбаны болсаңыз, полицияға хабарлаңыз.',vcPol:'Полиция',vcOn:'Онлайн өтініш',toData:'Нәтиже және менің деректерім',
  dataT:'Нәтиже және менің деректерім',
- sumSaved:'Сіз {t} жағдайдың {n} қарап шықтыңыз. Бұл деректер тек осы құрылғыда сақталады.',
+ sumSaved:'Сіз {t} жағдайдың {n} қарап шықтыңыз.',dStored:'Тек осы құрылғыда сақталады.',dNone:'Біз ештеңе сақтамаймыз.',
  sumNot:'Сіз {t} жағдайдың {n} қарап шықтыңыз. Ештеңе сақталмайды: бетті жапқанда санағыш жоғалады.',
  sumNote:'Біз серверге ештеңе жібермейміз. Деректерді кез келген уақытта өшіре аласыз.',
  backList:'Жағдайларға оралу',del:'Осы құрылғыдағы деректерімді өшіру',
@@ -184,11 +211,11 @@ en:{
  m1:['For me','For adults and students'],m2:['For my child','Ages 10–12, simple examples'],m3:['For an older person','Larger text and bigger buttons'],
  foot:'An open project for people in Kazakhstan',langLabel:'Language',back:'Back',
  privT:'Your privacy is protected',privS:'Before we start, here is how we keep your information safe.',
- privMain:'We do not collect your name, email, phone number or location, and we do not track users.',
+ privMain:'We collect nothing about you. If you want, your progress is saved only on this device.',
  p1:'No accounts or passwords',p2:'No ads or pop-ups',p3:'Progress is stored only on this device',
  saveQ:'Save my progress on this device?',yes:'Yes, save',no:'No, do not save',
  yesMsg:'Progress will be saved only on this device.',noMsg:'Okay, we will not save anything. All scenarios work normally.',
- cont:'Continue',more:'Learn more',lmT:'How it works',
+ cont:'Continue',fbGood:'Safe choice',fbRisk:'Risky choice',noPick:'If you choose nothing, we save nothing.',more:'Learn more',lmT:'How it works',
  lmB:'If you choose Yes, the scenarios you viewed are saved only in your browser on this device. You can delete them with one button in My data.',
  listT:'Short scenarios',listS:'Pick any situation to see what signs to look out for.',
  childNote:'Tip: look at these together with an adult. If something feels strange, tell them first.',
@@ -197,9 +224,9 @@ en:{
  nav:['Scenarios','What to do','My data'],navLabel:'Main navigation',sample:'Example message',
  todoT:'What to do and where to report',todoS:'Three simple steps if you run into a scam.',
  st:[['1. Stop the conversation','Hang up or close the chat. Do not tap any links.'],['2. Check your accounts','Call your bank using the official number on the back of your card.'],['3. Save the chat','Take a screenshot so you can share it when reporting.']],
- vcT:'Verified contact',vcN:'Official local support phone number or reporting link in Kazakhstan.',toData:'Result and my data',
+ vcT:'Verified contact',vcN:'If you were a victim of a scam, report it to the police.',vcPol:'Police',vcOn:'Report online',toData:'Result and my data',
  dataT:'Result and my data',
- sumSaved:'You viewed {n} of {t} scenarios. This is stored only on this device.',
+ sumSaved:'You viewed {n} of {t} scenarios.',dStored:'Stored only on this device.',dNone:'We save nothing.',
  sumNot:'You viewed {n} of {t} scenarios. We save nothing: this counter disappears when you close the page.',
  sumNote:'Nothing is sent to a server. You can delete your data at any time.',
  backList:'Back to scenarios',del:'Delete my data on this device',
@@ -299,9 +326,23 @@ link:{
  safe:2}
 };
 
+/* ---------- child mode wording ---------- */
+var CH={
+ru:{vcN:'Попроси взрослого позвонить в полицию или подать заявление.',q:'Что бы ты сделал(а)?',adult:'Не уверен(а)? Покажи это взрослому, которому доверяешь.',todoS:'Три простых шага, если тебе написали что-то странное.',
+ st:[['1. Остановись','Не отвечай и не нажимай на ссылки.'],['2. Ничего не сообщай','Не называй коды, пароли и номер карты, даже если просит «админ» или «друг».'],['3. Расскажи взрослому','Покажи сообщение родителю, учителю или другому взрослому, которому доверяешь. Это не твоя вина.']]},
+kz:{vcN:'Ересек адамнан полицияға қоңырау шалуын немесе өтініш беруін сұра.',q:'Сен не істер едің?',adult:'Сенімсізбісің? Сенетін ересек адамға көрсет.',todoS:'Саған біртүрлі хабарлама келсе, үш қарапайым қадам.',
+ st:[['1. Тоқтай тұр','Жауап жазба, сілтемелерді баспа.'],['2. Ештеңе айтпа','Код, құпиясөз және карта нөмірін айтпа, тіпті «әкімші» немесе «дос» сұраса да.'],['3. Ересекке айт','Хабарламаны ата-анаңа, мұғалімге немесе сенетін ересекке көрсет. Бұл сенің кінәң емес.']]},
+en:{vcN:'Ask a grown-up to call the police or file a report.',q:'What would you do?',adult:'Not sure? Show it to a grown-up you trust.',todoS:'Three simple steps if someone sends you something strange.',
+ st:[['1. Stop','Do not reply and do not tap any links.'],['2. Keep it secret','Never share codes, passwords or card numbers, even with an “admin” or a “friend”.'],['3. Tell a grown-up','Show the message to a parent, a teacher or an adult you trust. It is not your fault.']]}
+};
+function isChild(){return st.mode==='child';}
+function CT(k){return isChild()&&CH[st.lang][k]!==undefined?CH[st.lang][k]:T()[k];}
+var CHILD_ORDER=['game','link','prize','relative','bank'];
+function order(){return isChild()?CHILD_ORDER:ORDER;}
+
 /* ---------- state ---------- */
 var K_SAVE='safeclick_save',K_SEEN='safeclick_seen',K_LANG='safeclick_lang';
-var st={lang:'ru',mode:'self',save:null,more:false,seen:{},answers:{},confirm:false,deleted:false};
+var st={lang:'ru',mode:'self',save:null,more:false,moreD:false,seen:{},answers:{},confirm:false,deleted:false};
 function ls(fn){try{return fn();}catch(e){return null;}}
 (function init(){
   if(ls(function(){return localStorage.getItem(K_SAVE);})==='yes'){
@@ -321,7 +362,7 @@ function wipe(){ls(function(){localStorage.removeItem(K_SAVE);localStorage.remov
 /* ---------- helpers ---------- */
 function T(){return UI[st.lang];}
 function mk(s){return s.replace(/\*\*(.+?)\*\*/g,'<mark>$1</mark>');}
-function applyMode(){document.documentElement.classList.toggle('senior',st.mode==='senior');document.documentElement.lang=st.lang==='kz'?'kk':st.lang;}
+function applyMode(){document.documentElement.classList.toggle('senior',st.mode==='senior');document.documentElement.classList.toggle('child',st.mode==='child');document.documentElement.lang=st.lang==='kz'?'kk':st.lang;}
 function langBar(){
   return '<nav class="lang" aria-label="'+T().langLabel+'">'+['kz','ru','en'].map(function(l){
     return '<button type="button" data-act="lang" data-v="'+l+'" aria-pressed="'+(st.lang===l)+'">'+l.toUpperCase()+'</button>';}).join('')+'</nav>';
@@ -342,29 +383,28 @@ function foot(){return '<footer class="foot small">'+T().foot+'</footer>';}
 function vHome(){
   var t=T(),m=[['self',t.m1,'person'],['child',t.m2,'child'],['senior',t.m3,'elder']];
   return '<div class="pad">'+head()+'<main class="stack" style="gap:1.3rem"><div class="stack" style="gap:.5rem"><h1 id="h" tabindex="-1">'+t.chooseT+'</h1><p class="sub">'+t.chooseS+'</p></div>'+
-    '<div class="stack">'+m.map(function(x){
+    '<div class="stack g3">'+m.map(function(x){
       return '<a class="item" href="#/privacy" data-act="mode" data-v="'+x[0]+'"><span class="row"><span class="badge">'+ic(x[2])+'</span><span><h2>'+x[1][0]+'</h2><p class="sub small">'+x[1][1]+'</p></span></span><span class="chev">'+ic('chev')+'</span></a>';}).join('')+
     '</div></main>'+foot()+'</div>';
 }
 function vPrivacy(){
   var t=T();
   var status=st.save?'<p role="status" class="sub">'+(st.save==='yes'?t.yesMsg:t.noMsg)+'</p>':'<p role="status" class="sr"></p>';
-  return '<div class="pad">'+head('#/')+'<main class="stack" style="gap:1.3rem">'+
-    '<div class="stack" style="gap:.5rem"><h1 id="h" tabindex="-1">'+t.privT+'</h1><p class="sub">'+t.privS+'</p></div>'+
-    '<article class="card stack"><div class="row top"><span class="badge">'+ic('lock')+'</span><p>'+t.privMain+'</p></div>'+
-    '<ul class="list">'+[t.p1,t.p2,t.p3].map(function(x){return '<li>'+ic('check')+'<span>'+x+'</span></li>';}).join('')+'</ul></article>'+
+  return '<div class="pad">'+head('#/')+'<main class="stack narrow" style="gap:1.3rem">'+
+    '<h1 id="h" tabindex="-1">'+t.privT+'</h1>'+
+    '<article class="card row top"><span class="badge">'+ic('lock')+'</span><p>'+t.privMain+'</p></article>'+
     '<section class="card stack" aria-labelledby="sq"><h2 id="sq">'+t.saveQ+'</h2><div class="grid2">'+
     '<button type="button" class="btn second'+(st.save==='yes'?' sel':'')+'" data-act="save" data-v="yes" aria-pressed="'+(st.save==='yes')+'">'+t.yes+'</button>'+
-    '<button type="button" class="btn second'+(st.save==='no'?' sel':'')+'" data-act="save" data-v="no" aria-pressed="'+(st.save==='no')+'">'+t.no+'</button></div>'+status+'</section>'+
-    (st.more?'<div class="info" role="region" aria-label="'+t.lmT+'"><span>'+ic('info')+'</span><div class="stack" style="gap:.3rem"><h2>'+t.lmT+'</h2><p>'+t.lmB+'</p></div></div>':'')+
-    '<div class="stack"><a class="btn second" href="#/list">'+t.cont+'</a>'+
+    '<button type="button" class="btn second'+(st.save==='no'?' sel':'')+'" data-act="save" data-v="no" aria-pressed="'+(st.save==='no')+'">'+t.no+'</button></div>'+(st.save?'':'<p class="sub small">'+t.noPick+'</p>')+status+'</section>'+
+    (st.more?'<div class="info" role="region" aria-label="'+t.lmT+'"><span>'+ic('info')+'</span><div class="stack" style="gap:.6rem"><h2>'+t.lmT+'</h2><ul class="list" style="border:0;padding-top:0">'+[t.p1,t.p2,t.p3].map(function(x){return '<li>'+ic('check')+'<span>'+x+'</span></li>';}).join('')+'</ul><p>'+t.lmB+'</p></div></div>':'')+
+    '<div class="stack"><a class="btn primary" href="#/list">'+t.cont+'</a>'+
     '<button type="button" class="btn second" data-act="more" aria-expanded="'+st.more+'">'+t.more+'</button></div></main>'+foot()+'</div>';
 }
 function vList(){
   var t=T();
   return '<div class="pad">'+head()+'<main class="stack" style="gap:1.3rem"><div class="stack" style="gap:.5rem"><h1 id="h" tabindex="-1">'+t.listT+'</h1><p class="sub">'+t.listS+'</p></div>'+
-    (st.mode==='child'?'<div class="info"><span>'+ic('info')+'</span><p>'+t.childNote+'</p></div>':'')+
-    '<div class="stack">'+ORDER.map(function(id){var s=S[id][st.lang];
+    (isChild()?'<div class="info"><span>'+ic('info')+'</span><p>'+t.childNote+'</p></div>':'')+
+    '<div class="stack g2">'+order().map(function(id){var s=S[id][st.lang];
       return '<a class="item" href="#/s/'+id+'"><span class="row"><span class="badge">'+ic(ICON[id])+'</span><span><h2>'+s.t+'</h2><p class="sub small">'+s.d+'</p></span></span><span class="chev">'+ic('chev')+'</span></a>';}).join('')+
     '</div></main></div>'+nav(0);
 }
@@ -375,26 +415,33 @@ function vScenario(id){
   var opts=s.o.map(function(x,i){
     var sel=(a===i);
     return '<button type="button" class="choice" data-act="choice" data-id="'+id+'" data-v="'+i+'" aria-pressed="'+sel+'"><span>'+x+'</span>'+(sel?'<span class="yours">'+ic('check')+t.yours+'</span>':'')+'</button>';}).join('');
-  var fb=(a!==undefined)?'<div id="fb" tabindex="-1" role="status" aria-live="polite" class="info">'+ic('info')+'<p>'+s.f[a]+'</p></div>':'';
-  return '<div class="pad">'+head('#/list')+'<main class="stack" style="gap:1.3rem"><h1 id="h" tabindex="-1">'+s.t+'</h1>'+
+  var good=(a===S[id].safe);
+  var fb=(a!==undefined)?'<div id="fb" tabindex="-1" role="status" aria-live="polite" class="info '+(good?'good':'warn')+'">'+ic(good?'check':'warn')+'<div class="stack" style="gap:.4rem"><span class="fblab">'+(good?t.fbGood:t.fbRisk)+'</span><p>'+s.f[a]+'</p>'+(isChild()?'<p>'+CH[st.lang].adult+'</p>':'')+'</div></div>':'';
+  return '<div class="pad">'+head('#/list')+'<main class="stack two" style="gap:1.3rem"><h1 id="h" class="span" tabindex="-1">'+s.t+'</h1>'+
     '<section class="stack" aria-label="'+t.sample+'"><span class="sub small" style="font-weight:600">'+s.from+'</span>'+
     '<div class="card stack"><div class="msg"><p>'+mk(s.msg)+'</p></div><div class="stack" style="gap:.6rem">'+flags+'</div></div></section>'+
-    '<section class="stack" aria-labelledby="q"><h2 id="q" class="h2big">'+t.q+'</h2><div class="stack" style="gap:.6rem">'+opts+'</div>'+fb+'</section>'+
-    '<a class="btn primary" href="#/todo">'+t.next+'</a></main></div>';
+    '<section class="stack" aria-labelledby="q"><h2 id="q" class="h2big">'+CT('q')+'</h2><div class="stack" style="gap:.6rem">'+opts+'</div>'+fb+'</section>'+
+    '<a class="btn primary span narrow" href="#/todo">'+t.next+'</a></main></div>';
 }
 function vTodo(){
   var t=T(),ics=['stop','phone','camera'];
-  return '<div class="pad">'+head()+'<main class="stack" style="gap:1.3rem"><div class="stack" style="gap:.5rem"><h1 id="h" tabindex="-1">'+t.todoT+'</h1><p class="sub">'+t.todoS+'</p></div>'+
-    '<div class="stack">'+t.st.map(function(x,i){return '<article class="card row top"><span class="badge">'+ic(ics[i])+'</span><div><h2>'+x[0]+'</h2><p class="sub">'+x[1]+'</p></div></article>';}).join('')+'</div>'+
-    '<section class="verified" aria-label="'+t.vcT+'"><div class="row" style="gap:.5rem">'+ic('verified')+'<h2>'+t.vcT+'</h2></div><p class="ph">[verified contact]</p><p>'+t.vcN+'</p></section>'+
-    '<a class="btn primary" href="#/data">'+t.toData+'</a></main></div>'+nav(1);
+  if(isChild())ics=['stop','lock','users'];
+  var steps=CT('st');
+  return '<div class="pad">'+head()+'<main class="stack" style="gap:1.3rem"><div class="stack" style="gap:.5rem"><h1 id="h" tabindex="-1">'+t.todoT+'</h1><p class="sub">'+CT('todoS')+'</p></div>'+
+    '<div class="stack g3">'+steps.map(function(x,i){return '<article class="card row top"><span class="badge">'+ic(ics[i])+'</span><div><h2>'+x[0]+'</h2><p class="sub">'+x[1]+'</p></div></article>';}).join('')+'</div>'+
+    '<section class="verified" aria-label="'+t.vcT+'"><div class="row" style="gap:.5rem">'+ic('verified')+'<h2>'+t.vcT+'</h2></div><p>'+CT('vcN')+'</p>'+
+    '<p class="ph"><a href="tel:102">'+t.vcPol+': 102</a></p><p><a href="https://qamqor.gov.kz/" target="_blank" rel="noopener noreferrer">'+t.vcOn+': qamqor.gov.kz</a></p></section>'+
+    '<a class="btn primary narrow" href="#/data">'+t.toData+'</a></main></div>'+nav(1);
 }
 function vData(){
   var t=T(),n=Object.keys(st.seen).length,total=ORDER.length;
-  var txt=st.deleted?t.deleted:(st.save==='yes'?t.sumSaved:t.sumNot).replace('{n}',n).replace('{t}',total);
-  return '<div class="pad">'+head()+'<main class="stack" style="gap:1.3rem"><h1 id="h" tabindex="-1">'+t.dataT+'</h1>'+
-    '<article class="card stack"><div class="row top"><span class="badge">'+ic('lock')+'</span><p role="status" aria-live="polite">'+txt+'</p></div><p class="sub small" style="border-top:1px solid var(--outline);padding-top:.8rem">'+t.sumNote+'</p></article>'+
+  var line=st.deleted?t.deleted:t.sumSaved.replace('{n}',n).replace('{t}',total);
+  var line2=st.deleted?'':(st.save==='yes'?t.dStored:'');
+  return '<div class="pad">'+head()+'<main class="stack narrow" style="gap:1.3rem"><h1 id="h" tabindex="-1">'+t.dataT+'</h1>'+
+    '<article class="card row top"><span class="badge">'+ic('lock')+'</span><div class="stack" style="gap:.3rem" role="status" aria-live="polite"><p>'+line+'</p>'+(line2?'<p class="sub">'+line2+'</p>':'')+'</div></article>'+
+    (st.moreD?'<div class="info" role="region" aria-label="'+t.lmT+'"><span>'+ic('info')+'</span><div class="stack" style="gap:.3rem"><h2>'+t.lmT+'</h2><p>'+t.sumNote+'</p></div></div>':'')+
     '<div class="stack"><a class="btn primary" href="#/list">'+t.backList+'</a>'+
+    '<button type="button" class="btn second" data-act="moredata" aria-expanded="'+st.moreD+'">'+t.more+'</button>'+
     '<button type="button" class="btn danger" data-act="del">'+ic('trash')+'<span>'+t.del+'</span></button></div></main></div>'+nav(2)+
     '<div class="overlay" id="ov" '+(st.confirm?'':'hidden')+'><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="cm"><p id="cm">'+t.confirm+'</p><div class="grid2">'+
     '<button type="button" class="btn danger" data-act="delok">'+t.confirmDel+'</button><button type="button" class="btn second" id="cx" data-act="delno">'+t.cancel+'</button></div></div></div>';
@@ -437,6 +484,7 @@ app.addEventListener('click',function(e){
     render({focus:'[data-act="save"][data-v="'+v+'"]'});
   }
   else if(act==='more'){st.more=!st.more;render({focus:'[data-act="more"]'});}
+  else if(act==='moredata'){st.moreD=!st.moreD;render({focus:'[data-act="moredata"]'});}
   else if(act==='choice'){
     var id=b.getAttribute('data-id');st.answers[id]=parseInt(v,10);st.seen[id]=1;persist();
     render({focus:'#fb',noScroll:false});
