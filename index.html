@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safe Click</title>
+<meta name="description" content="Safe Click: free, calm lessons on recognising online scams. No registration, no tracking.">
+<style>
+:root{
+  --surface:#F7F9FB;--on:#1B2A41;--on-var:#475569;--card:#FFFFFF;--muted:#EEF2F6;
+  --primary:#0F766E;--on-primary:#FFFFFF;--primary-c:#E6F4F2;--on-primary-c:#003733;
+  --flag:#B42318;--flag-c:#FEF3F2;--on-flag-c:#93000A;
+  --outline:#CBD5E1;--outline-strong:#64748B;--btn:52px;
+}
+html{font-size:18px}
+html.senior{font-size:22px;--btn:60px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--on);line-height:1.55;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.app{max-width:28rem;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.pad{padding:1.1rem 1.1rem 1.6rem;flex:1;display:flex;flex-direction:column;gap:1.3rem}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.brand{display:flex;align-items:center;gap:.5rem;min-height:var(--btn);text-decoration:none;color:var(--on);font-weight:700;font-size:1.1rem;border-radius:12px}
+.logo{width:2.4rem;height:2.4rem;border-radius:12px;background:var(--primary);color:var(--on-primary);display:flex;align-items:center;justify-content:center;flex:none}
+.ico{width:1.5rem;height:1.5rem;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lang{display:inline-flex;gap:.2rem;background:var(--card);border:1px solid var(--outline);border-radius:999px;padding:.2rem}
+.lang button{min-height:calc(var(--btn) - 10px);min-width:2.8rem;border:0;border-radius:999px;background:transparent;color:var(--on);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
+.lang button:hover:not([aria-pressed="true"]){background:var(--muted)}
+h1{font-size:1.55rem;line-height:1.28;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:1.1rem;line-height:1.35;margin:0;font-weight:600}
+.h2big{font-size:1.35rem;font-weight:700}
+p{margin:0}
+.sub{color:var(--on-var)}
+.small{font-size:.9rem}
+.stack{display:flex;flex-direction:column;gap:.9rem}
+.card{background:var(--card);border:1px solid var(--outline);border-radius:20px;padding:1.1rem}
+.row{display:flex;align-items:center;gap:.9rem}
+.row.top{align-items:flex-start}
+.badge{width:3rem;height:3rem;border-radius:16px;background:var(--primary-c);color:var(--on-primary-c);display:flex;align-items:center;justify-content:center;flex:none}
+a.item{display:flex;align-items:center;justify-content:space-between;gap:.8rem;min-height:var(--btn);text-decoration:none;color:var(--on);background:var(--card);border:2px solid var(--outline);border-radius:20px;padding:1rem}
+a.item:hover{border-color:var(--primary);background:var(--primary-c)}
+a.item .chev{color:var(--on-var)}
+a.item h2{margin-bottom:.1rem}
+.btn{min-height:var(--btn);width:100%;padding:.7rem 1.2rem;border-radius:16px;font:inherit;font-size:1rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;text-decoration:none;cursor:pointer;text-align:center}
+.btn.primary{background:var(--primary);color:var(--on-primary);border:2px solid var(--primary)}
+.btn.primary:hover{opacity:.92}
+.btn.second{background:var(--card);color:var(--on);border:2px solid var(--outline-strong)}
+.btn.second:hover{background:var(--muted)}
+.btn.danger{background:var(--card);color:var(--flag);border:2px solid var(--flag)}
+.btn.danger:hover{background:var(--flag-c)}
+.btn.sel{background:var(--primary-c);color:var(--on-primary-c);border-color:var(--primary)}
+.icon-btn{min-height:var(--btn);min-width:var(--btn);border-radius:16px;background:var(--card);color:var(--on);border:1px solid var(--outline);display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.icon-btn:hover{background:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.list{list-style:none;margin:0;padding:.8rem 0 0;border-top:1px solid var(--outline);display:flex;flex-direction:column;gap:.6rem}
+.list li{display:flex;gap:.6rem;align-items:center}
+.list .ico{color:var(--primary);width:1.3rem;height:1.3rem}
+.info{background:var(--primary-c);color:var(--on-primary-c);border:1px solid var(--primary);border-radius:20px;padding:1rem;display:flex;gap:.7rem;align-items:flex-start}
+.info .ico{color:var(--primary)}
+.msg{background:var(--muted);border-radius:16px;padding:1rem}
+mark{background:var(--flag-c);color:var(--on-flag-c);padding:0 .2rem;border-radius:6px;font-weight:600}
+.flag{background:var(--flag-c);color:var(--on-flag-c);border:2px solid var(--flag);border-radius:16px;padding:.9rem;display:flex;flex-direction:column;gap:.3rem}
+.flag .lab{display:inline-flex;align-items:center;gap:.3rem;color:var(--flag);font-weight:700;font-size:.9rem}
+.flag .ico{width:1.3rem;height:1.3rem}
+.choice{min-height:var(--btn);width:100%;text-align:left;background:var(--card);color:var(--on);border:2px solid var(--outline);border-radius:16px;padding:.9rem 1rem;font:inherit;font-size:1rem;cursor:pointer;display:flex;flex-direction:column;gap:.25rem}
+.choice:hover{border-color:var(--primary)}
+.choice[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-c)}
+.choice .yours{display:inline-flex;align-items:center;gap:.3rem;font-size:.9rem;font-weight:600;color:var(--on-primary-c)}
+.choice .yours .ico{width:1.1rem;height:1.1rem}
+nav.bottom{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--outline);padding:.5rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem}
+nav.bottom a{min-height:var(--btn);border-radius:14px;color:var(--on-var);text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;font-size:.9rem;font-weight:600;padding:.3rem}
+nav.bottom a:hover{background:var(--muted)}
+nav.bottom a[aria-current="page"]{background:var(--primary-c);color:var(--on-primary-c)}
+nav.bottom .ico{width:1.4rem;height:1.4rem}
+footer.foot{border-top:1px solid var(--outline);padding-top:.9rem;text-align:center;color:var(--on-var)}
+.verified{background:var(--primary-c);color:var(--on-primary-c);border:1px solid var(--primary);border-radius:20px;padding:1.1rem;display:flex;flex-direction:column;gap:.5rem}
+.verified .ph{font-size:1.2rem;font-weight:700}
+dialog,.overlay{}
+.overlay{position:fixed;inset:0;background:rgba(27,42,65,.45);display:flex;align-items:center;justify-content:center;padding:1.1rem;z-index:50}
+.overlay[hidden]{display:none}
+.dlg{background:var(--card);border:1px solid var(--outline);border-radius:20px;padding:1.3rem;max-width:24rem;width:100%;display:flex;flex-direction:column;gap:1.2rem}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.btn.danger:focus-visible{outline-color:var(--flag)}
+h1:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:no-preference){.btn,a.item,.choice{transition:background-color .15s ease-out,border-color .15s ease-out}}
+</style>
+</head>
+<body>
+<div id="app" class="app"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- icons (inline, no external requests) ---------- */
+var P={
+shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+person:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+child:'<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/>',
+elder:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+chev:'<path d="M9 18l6-6-6-6"/>',
+back:'<path d="M19 12H5M12 19l-7-7 7-7"/>',
+flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
+check:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/>',
+info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+gift:'<rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+game:'<path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><rect x="2" y="6" width="20" height="12" rx="5"/>',
+link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+help:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/>',
+folder:'<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
+trash:'<path d="M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>',
+stop:'<circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/>',
+camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+verified:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>'
+};
+function ic(n,cls){return '<svg class="ico '+(cls||'')+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+P[n]+'</svg>';}
+
+/* ---------- interface text ---------- */
+var UI={
+ru:{
+ chooseT:'Выберите язык и режим',chooseS:'Бесплатные и спокойные уроки о том, как распознать обман в интернете. Без регистрации и рекламы.',
+ m1:['Для себя','Для взрослых и студентов'],m2:['Для ребёнка','Возраст 10–12 лет, простые примеры'],m3:['Для пожилого человека','Крупный текст и большие кнопки'],
+ foot:'Открытый проект для жителей Казахстана',langLabel:'Выбор языка',back:'Назад',
+ privT:'Ваша приватность под защитой',privS:'Перед началом коротко расскажем, как мы бережём ваши данные.',
+ privMain:'Мы не собираем ваше имя, email, номер телефона или местоположение и не отслеживаем вас.',
+ p1:'Без аккаунтов и паролей',p2:'Без рекламы и всплывающих окон',p3:'Прогресс хранится только на этом устройстве',
+ saveQ:'Сохранять мой прогресс на этом устройстве?',yes:'Да, сохранять',no:'Нет, не сохранять',
+ yesMsg:'Прогресс будет сохраняться только на этом устройстве.',noMsg:'Хорошо, мы ничего не сохраняем. Все сценарии работают как обычно.',
+ cont:'Продолжить',more:'Узнать больше',lmT:'Как это работает',
+ lmB:'Отметки о просмотренных сценариях сохраняются только в памяти вашего браузера, если вы ответили «Да». Вы можете удалить их одной кнопкой в разделе «Мои данные».',
+ listT:'Короткие сценарии',listS:'Выберите любую ситуацию и посмотрите, на что обращать внимание.',
+ childNote:'Совет: посмотрите сценарии вместе со взрослым. Если что-то кажется странным, сначала расскажите ему.',
+ seniorNote:'',
+ flag:'Красный флаг',q:'Что бы вы сделали?',yours:'Ваш выбор',next:'Что делать и куда сообщить',
+ nav:['Сценарии','Что делать','Мои данные'],navLabel:'Основная навигация',sample:'Пример сообщения',
+ todoT:'Что делать и куда сообщить',todoS:'Три простых шага, если вы столкнулись с обманом.',
+ st:[['1. Прекратите разговор','Положите трубку или закройте чат. Не переходите по ссылкам.'],['2. Проверьте счета','Позвоните в ваш банк по номеру на обратной стороне карты.'],['3. Сохраните переписку','Сделайте снимок экрана и передайте его при обращении.']],
+ vcT:'Проверенный контакт',vcN:'Здесь размещается официальный номер или ссылка службы поддержки в Казахстане.',toData:'Итог и мои данные',
+ dataT:'Итог и мои данные',
+ sumSaved:'Вы просмотрели {n} из {t} сценариев. Эти данные хранятся только на этом устройстве.',
+ sumNot:'Вы просмотрели {n} из {t} сценариев. Мы ничего не сохраняем: счётчик исчезнет, когда вы закроете страницу.',
+ sumNote:'Мы ничего не отправляем на сервер. Вы можете удалить данные в любой момент.',
+ backList:'Вернуться к сценариям',del:'Удалить мои данные на этом устройстве',
+ confirm:'Удалить сохранённый прогресс на этом устройстве? Это действие нельзя отменить.',confirmDel:'Удалить',cancel:'Отмена',
+ deleted:'Все данные на этом устройстве удалены.',
+ saveChange:'Сохранять мой прогресс на этом устройстве?'
+},
+kz:{
+ chooseT:'Тіл мен режимді таңдаңыз',chooseS:'Интернеттегі алаяқтықты тануға көмектесетін тегін әрі байсалды сабақтар. Тіркелусіз және жарнамасыз.',
+ m1:['Өзім үшін','Ересектер мен студенттерге арналған'],m2:['Балам үшін','10–12 жас, қарапайым мысалдар'],m3:['Егде жастағы адам үшін','Ірі мәтін және үлкен батырмалар'],
+ foot:'Қазақстан тұрғындарына арналған ашық жоба',langLabel:'Тілді таңдау',back:'Артқа',
+ privT:'Құпиялылығыңыз қорғалған',privS:'Бастамас бұрын деректеріңізді қалай сақтайтынымызды қысқаша айтамыз.',
+ privMain:'Біз атыңызды, email, телефон нөміріңізді немесе орналасқан жеріңізді жинамаймыз және сізді бақыламаймыз.',
+ p1:'Тіркелусіз және құпиясөзсіз',p2:'Жарнамасыз және қалқымалы терезесіз',p3:'Нәтиже тек осы құрылғыда сақталады',
+ saveQ:'Нәтижемді осы құрылғыда сақтау керек пе?',yes:'Иә, сақтау',no:'Жоқ, сақтамау',
+ yesMsg:'Нәтиже тек осы құрылғыда сақталады.',noMsg:'Жақсы, ештеңе сақтамаймыз. Барлық жағдайлар әдеттегідей жұмыс істейді.',
+ cont:'Жалғастыру',more:'Толығырақ білу',lmT:'Бұл қалай жұмыс істейді',
+ lmB:'«Иә» десеңіз, қаралған жағдайлар туралы белгі тек браузеріңіздің жадында сақталады. Оны «Менің деректерім» бөлімінде бір батырмамен өшіре аласыз.',
+ listT:'Қысқа жағдайлар',listS:'Кез келген жағдайды таңдап, неге назар аудару керегін көріңіз.',
+ childNote:'Кеңес: жағдайларды ересек адаммен бірге қараңыз. Бір нәрсе біртүрлі көрінсе, алдымен оған айтыңыз.',
+ seniorNote:'',
+ flag:'Қызыл жалауша',q:'Сіз не істер едіңіз?',yours:'Сіздің таңдауыңыз',next:'Не істеу керек және қайда хабарлау',
+ nav:['Жағдайлар','Не істеу керек','Деректерім'],navLabel:'Негізгі навигация',sample:'Хабарламаның үлгісі',
+ todoT:'Не істеу керек және қайда хабарлау',todoS:'Алаяқтыққа тап болсаңыз, үш қарапайым қадам жасаңыз.',
+ st:[['1. Сөйлесуді тоқтатыңыз','Тұтқаны қойыңыз немесе чатты жабыңыз. Сілтемелерге өтпеңіз.'],['2. Шоттарыңызды тексеріңіз','Картаның артқы жағындағы нөмір бойынша банкке хабарласыңыз.'],['3. Хат алмасуды сақтаңыз','Экран суретін түсіріп, өтініш бергенде көрсетіңіз.']],
+ vcT:'Тексерілген байланыс',vcN:'Мұнда Қазақстандағы ресми қолдау нөмірі немесе сілтемесі көрсетіледі.',toData:'Нәтиже және менің деректерім',
+ dataT:'Нәтиже және менің деректерім',
+ sumSaved:'Сіз {t} жағдайдың {n} қарап шықтыңыз. Бұл деректер тек осы құрылғыда сақталады.',
+ sumNot:'Сіз {t} жағдайдың {n} қарап шықтыңыз. Ештеңе сақталмайды: бетті жапқанда санағыш жоғалады.',
+ sumNote:'Біз серверге ештеңе жібермейміз. Деректерді кез келген уақытта өшіре аласыз.',
+ backList:'Жағдайларға оралу',del:'Осы құрылғыдағы деректерімді өшіру',
+ confirm:'Осы құрылғыда сақталған нәтижені өшіру керек пе? Бұл әрекетті қайтару мүмкін емес.',confirmDel:'Өшіру',cancel:'Бас тарту',
+ deleted:'Осы құрылғыдағы барлық деректер өшірілді.',
+ saveChange:'Нәтижемді осы құрылғыда сақтау керек пе?'
+},
+en:{
+ chooseT:'Choose language and mode',chooseS:'Free, calm lessons to help you recognise online scams. No registration and no ads.',
+ m1:['For me','For adults and students'],m2:['For my child','Ages 10–12, simple examples'],m3:['For an older person','Larger text and bigger buttons'],
+ foot:'An open project for people in Kazakhstan',langLabel:'Language',back:'Back',
+ privT:'Your privacy is protected',privS:'Before we start, here is how we keep your information safe.',
+ privMain:'We do not collect your name, email, phone number or location, and we do not track users.',
+ p1:'No accounts or passwords',p2:'No ads or pop-ups',p3:'Progress is stored only on this device',
+ saveQ:'Save my progress on this device?',yes:'Yes, save',no:'No, do not save',
+ yesMsg:'Progress will be saved only on this device.',noMsg:'Okay, we will not save anything. All scenarios work normally.',
+ cont:'Continue',more:'Learn more',lmT:'How it works',
+ lmB:'If you choose Yes, the scenarios you viewed are saved only in your browser on this device. You can delete them with one button in My data.',
+ listT:'Short scenarios',listS:'Pick any situation to see what signs to look out for.',
+ childNote:'Tip: look at these together with an adult. If something feels strange, tell them first.',
+ seniorNote:'',
+ flag:'Red flag',q:'What would you do?',yours:'Your choice',next:'What to do and where to report',
+ nav:['Scenarios','What to do','My data'],navLabel:'Main navigation',sample:'Example message',
+ todoT:'What to do and where to report',todoS:'Three simple steps if you run into a scam.',
+ st:[['1. Stop the conversation','Hang up or close the chat. Do not tap any links.'],['2. Check your accounts','Call your bank using the official number on the back of your card.'],['3. Save the chat','Take a screenshot so you can share it when reporting.']],
+ vcT:'Verified contact',vcN:'Official local support phone number or reporting link in Kazakhstan.',toData:'Result and my data',
+ dataT:'Result and my data',
+ sumSaved:'You viewed {n} of {t} scenarios. This is stored only on this device.',
+ sumNot:'You viewed {n} of {t} scenarios. We save nothing: this counter disappears when you close the page.',
+ sumNote:'Nothing is sent to a server. You can delete your data at any time.',
+ backList:'Back to scenarios',del:'Delete my data on this device',
+ confirm:'Delete your saved progress on this device? This cannot be undone.',confirmDel:'Delete',cancel:'Cancel',
+ deleted:'All data on this device has been deleted.',
+ saveChange:'Save my progress on this device?'
+}};
+
+/* ---------- scenarios (order of options differs so the safe one is not always first) ---------- */
+var ORDER=['bank','prize','relative','game','link'];
+var ICON={bank:'phone',prize:'gift',relative:'users',game:'game',link:'link'};
+var S={
+bank:{
+ ru:{t:'Звонок из банка',d:'Просят код из СМС или перевод денег',from:'Незнакомый контакт · Служба безопасности',
+  msg:'«Здравствуйте! С вашей карты пытаются списать деньги. **Срочно назовите код из СМС**, иначе **мы заблокируем счёт прямо сейчас**.»',
+  fl:['Настоящий банк никогда не спрашивает код из СМС.','Вас торопят и пугают, чтобы вы не успели подумать.'],
+  o:['Положу трубку и сам позвоню в банк по номеру на карте','Продиктую код из СМС, чтобы спасти деньги','Переведу деньги на «безопасный счёт», как просят'],
+  f:['Хороший выбор. Настоящий банк никогда не спрашивает код из СМС.','Это частая уловка. Вот почему: код из СМС даёт мошенникам доступ к вашему счёту.','Это частая уловка. Вот почему: «безопасный счёт» на самом деле принадлежит мошенникам.']},
+ kz:{t:'Банктен қоңырау',d:'СМС-кодты немесе ақша аударуды сұрайды',from:'Бейтаныс нөмір · Қауіпсіздік қызметі',
+  msg:'«Сәлеметсіз бе! Картаңыздан ақша шешуге әрекет жасалуда. **Шұғыл түрде СМС-кодты айтыңыз**, әйтпесе **шотыңызды дәл қазір бұғаттаймыз**.»',
+  fl:['Нағыз банк ешқашан СМС-кодты сұрамайды.','Ойлануға мұрша бермей, асықтырып қорқытады.'],
+  o:['Тұтқаны қойып, картадағы нөмір арқылы банкке өзім хабарласамын','Ақшаны сақтау үшін СМС-кодты айтамын','Сұрағандай «қауіпсіз шотқа» ақша аударамын'],
+  f:['Жақсы таңдау. Нағыз банк ешқашан СМС-кодты сұрамайды.','Бұл жиі кездесетін айла. Себебі: СМС-код алаяқтарға шотыңызға кіруге мүмкіндік береді.','Бұл жиі кездесетін айла. Себебі: «қауіпсіз шот» шын мәнінде алаяқтарға тиесілі.']},
+ en:{t:'Bank call',d:'Asking for an SMS code or money transfer',from:'Unknown number · Security desk',
+  msg:'“Hello! Someone is trying to take money from your card. **Tell me the SMS code right now**, or **we will block your account immediately**.”',
+  fl:['A real bank never asks for your SMS code.','They rush and scare you so you do not stop to think.'],
+  o:['Hang up and call the bank myself using the number on my card','Read out the SMS code to protect my money','Transfer my money to the “safe account” they suggest'],
+  f:['Good choice. A real bank never asks for an SMS code.','This is a common trap. Here is why: an SMS code gives scammers access to your account.','This is a common trap. Here is why: a “safe account” actually belongs to the scammers.']},
+ safe:0},
+prize:{
+ ru:{t:'Выигрыш приза',d:'Обещают подарок за небольшую оплату',from:'Неизвестный номер · «Розыгрыш»',
+  msg:'«Поздравляем! Вы выиграли смартфон. **Оплатите доставку 2 500 ₸ сегодня**, иначе **приз достанется другому**.»',
+  fl:['Настоящий розыгрыш не просит платить за приз.','Слово «сегодня» торопит, чтобы вы не стали проверять.'],
+  o:['Оплачу доставку, это же небольшая сумма','Не буду платить и проверю розыгрыш на официальном сайте организатора','Пришлю данные карты, чтобы получить приз'],
+  f:['Это частая уловка. Вот почему: после первой небольшой оплаты мошенники просят всё новые.','Хороший выбор. За настоящий приз платить заранее не нужно.','Это частая уловка. Вот почему: данные карты дают мошенникам доступ к вашим деньгам.']},
+ kz:{t:'Жүлде ұтып алу',d:'Аз төлем үшін сыйлық уәде етеді',from:'Бейтаныс нөмір · «Ұтыс ойыны»',
+  msg:'«Құттықтаймыз! Сіз смартфон ұтып алдыңыз. **Бүгін жеткізу ақысын 2 500 ₸ төлеңіз**, әйтпесе **жүлде басқа адамға беріледі**.»',
+  fl:['Нағыз ұтыс ойыны жүлде үшін ақы төлеуді талап етпейді.','«Бүгін» деген сөз тексермеуіңіз үшін асықтырады.'],
+  o:['Жеткізу ақысын төлеймін, сома аз ғой','Төлемеймін, ұтыс ойынын ұйымдастырушының ресми сайтынан тексеремін','Жүлде алу үшін карта деректерін жіберемін'],
+  f:['Бұл жиі кездесетін айла. Себебі: алғашқы шағын төлемнен кейін алаяқтар жаңа төлемдер сұрай береді.','Жақсы таңдау. Нағыз жүлде үшін алдын ала ақша төлеудің қажеті жоқ.','Бұл жиі кездесетін айла. Себебі: карта деректері алаяқтарға ақшаңызға қол жеткізуге мүмкіндік береді.']},
+ en:{t:'Prize win',d:'Promising a gift for a small delivery fee',from:'Unknown number · “Prize draw”',
+  msg:'“Congratulations! You won a smartphone. **Pay a 2,500 ₸ delivery fee today**, or **the prize goes to someone else**.”',
+  fl:['A real prize draw does not ask you to pay for the prize.','“Today” rushes you so you do not check.'],
+  o:['Pay the delivery fee, it is a small amount','Not pay, and check the draw on the organiser’s official website','Send my card details to receive the prize'],
+  f:['This is a common trap. Here is why: after one small payment, scammers keep asking for more.','Good choice. A real prize never needs a payment in advance.','This is a common trap. Here is why: card details give scammers access to your money.']},
+ safe:1},
+relative:{
+ ru:{t:'Родственник в беде',d:'Срочно просят деньги с чужого номера',from:'Новый номер · «Мама»',
+  msg:'«Привет, это я, телефон разбился, пишу с чужого номера. **Срочно переведи 50 000 ₸ на эту карту**, **объясню потом, не звони**.»',
+  fl:['Просят не звонить и ничего не проверять.','Новый номер и срочные деньги: так действуют мошенники.'],
+  o:['Переведу сразу, вдруг и правда беда','Отправлю деньги, а проверю потом','Позвоню родственнику на его прежний номер или другому близкому, чтобы проверить'],
+  f:['Это частая уловка. Вот почему: мошенники пишут от имени близких и не дают времени подумать.','Это частая уловка. Вот почему: переведённые деньги почти невозможно вернуть.','Хороший выбор. Прежде чем переводить деньги, свяжитесь с человеком по номеру, который вы знаете.']},
+ kz:{t:'Туысы қиындықта',d:'Бөтен нөмірден шұғыл ақша сұрайды',from:'Жаңа нөмір · «Анам»',
+  msg:'«Сәлем, бұл мен, телефоным сынып қалды, бөтен нөмірден жазып отырмын. **Осы картаға шұғыл 50 000 ₸ аудар**, **кейін түсіндіремін, қоңырау шалма**.»',
+  fl:['Қоңырау шалмауды және ештеңені тексермеуді сұрайды.','Жаңа нөмір және шұғыл ақша: алаяқтар осылай әрекет етеді.'],
+  o:['Бірден аударамын, шынымен қиындық болса қайтеді','Ақшаны аударып, кейін тексеремін','Туысыма бұрынғы нөмірі арқылы немесе басқа жақынына қоңырау шалып тексеремін'],
+  f:['Бұл жиі кездесетін айла. Себебі: алаяқтар жақындарыңыздың атынан жазып, ойлануға уақыт бермейді.','Бұл жиі кездесетін айла. Себебі: аударылған ақшаны қайтару өте қиын.','Жақсы таңдау. Ақша аудармас бұрын адаммен өзіңіз білетін нөмір арқылы хабарласыңыз.']},
+ en:{t:'Relative in trouble',d:'Urgent money request from an unknown number',from:'New number · “Mum”',
+  msg:'“Hi, it is me, my phone broke so I am writing from someone else’s number. **Send 50,000 ₸ to this card urgently**, **I will explain later, do not call**.”',
+  fl:['They ask you not to call or check anything.','A new number and urgent money: this is how scammers work.'],
+  o:['Send it right away, it might be a real emergency','Send the money and check later','Call my relative on their old number, or another family member, to check'],
+  f:['This is a common trap. Here is why: scammers write as someone close and give you no time to think.','This is a common trap. Here is why: money that was sent is almost impossible to get back.','Good choice. Before sending money, contact the person on a number you already know.']},
+ safe:2},
+game:{
+ ru:{t:'Обман в игре',d:'Предлагают бонусы за пароль от аккаунта',from:'Незнакомый игрок · Чат игры',
+  msg:'«Привет! Дарю 1000 бесплатных монет. **Перейди по моей ссылке и введи логин и пароль от аккаунта**, **предложение действует 10 минут**.»',
+  fl:['Пароль от аккаунта нельзя говорить никому, даже «админам».','Таймер на 10 минут торопит, чтобы вы не стали думать.'],
+  o:['Перешлю ссылку друзьям, пусть тоже получат монеты','Не отвечу, не перейду по ссылке и заблокирую игрока','Введу логин и пароль, чтобы получить монеты'],
+  f:['Это частая уловка. Вот почему: если переслать ссылку, обман дойдёт и до друзей.','Хороший выбор. Пароль никому не нужно сообщать, а блокировка и жалоба безопасны.','Это частая уловка. Вот почему: с вашим паролем мошенник заберёт аккаунт.']},
+ kz:{t:'Ойын чатындағы алдау',d:'Бонус үшін аккаунт құпиясөзін сұрайды',from:'Бейтаныс ойыншы · Ойын чаты',
+  msg:'«Сәлем! 1000 тегін тиын сыйлаймын. **Менің сілтемем арқылы кіріп, аккаунтыңыздың логині мен құпиясөзін енгізіңіз**, **ұсыныс 10 минут жарамды**.»',
+  fl:['Аккаунт құпиясөзін ешкімге, тіпті «әкімшіге» де айтуға болмайды.','10 минуттық таймер ойланбауыңыз үшін асықтырады.'],
+  o:['Сілтемені достарыма жіберемін, олар да тиын алсын','Жауап бермеймін, сілтемеге өтпеймін және ойыншыны бұғаттаймын','Тиын алу үшін логин мен құпиясөзді енгіземін'],
+  f:['Бұл жиі кездесетін айла. Себебі: сілтемені жіберсеңіз, алдау достарыңызға да тарайды.','Жақсы таңдау. Құпиясөзді ешкімге айтпаңыз, ал бұғаттау мен шағымдану қауіпсіз.','Бұл жиі кездесетін айла. Себебі: құпиясөзбен алаяқ аккаунтыңызды тартып алады.']},
+ en:{t:'Game chat scam',d:'Offering free coins for your account password',from:'Unknown player · Game chat',
+  msg:'“Hi! I am giving away 1,000 free coins. **Open my link and enter your account login and password**, **the offer lasts 10 minutes**.”',
+  fl:['Never tell anyone your account password, not even “admins”.','The 10-minute timer rushes you so you do not stop to think.'],
+  o:['Forward the link to friends so they get coins too','Not reply, not open the link, and block the player','Enter my login and password to get the coins'],
+  f:['This is a common trap. Here is why: forwarding the link spreads the scam to your friends.','Good choice. You never need to share a password, and blocking and reporting are safe.','This is a common trap. Here is why: with your password, the scammer takes over your account.']},
+ safe:1},
+link:{
+ ru:{t:'Подозрительная ссылка',d:'Незнакомая ссылка на выплату или посылку',from:'СМС · Неизвестный отправитель',
+  msg:'«Ваша посылка задержана. **Перейдите по ссылке и доплатите 300 ₸**, иначе **посылка будет возвращена**: kz-post-pay.example»',
+  fl:['Адрес ссылки непонятный и не похож на официальный сайт.','Просят срочно доплатить небольшую сумму.'],
+  o:['Нажму и оплачу, сумма маленькая','Нажму, посмотрю, но платить не буду','Не буду нажимать, проверю посылку в официальном приложении или на сайте службы доставки'],
+  f:['Это частая уловка. Вот почему: данные карты, введённые на фальшивой странице, попадут к мошенникам.','Это частая уловка. Вот почему: даже открытие фальшивой страницы может быть опасно, а там просят ваши данные.','Хороший выбор. Статус посылки всегда проверяйте в официальном приложении или на сайте.']},
+ kz:{t:'Күмәнді сілтеме',d:'Төлем немесе сәлемдеме туралы бөтен сілтеме',from:'СМС · Бейтаныс жіберуші',
+  msg:'«Сәлемдемеңіз тоқтатылды. **Сілтемеге өтіп, 300 ₸ қосымша төлеңіз**, әйтпесе **сәлемдеме қайтарылады**: kz-post-pay.example»',
+  fl:['Сілтеме мекенжайы түсініксіз, ресми сайтқа ұқсамайды.','Шағын соманы шұғыл қосымша төлеуді сұрайды.'],
+  o:['Басып, төлеймін, сома аз ғой','Басып қараймын, бірақ төлемеймін','Баспаймын, сәлемдемені жеткізу қызметінің ресми қосымшасынан немесе сайтынан тексеремін'],
+  f:['Бұл жиі кездесетін айла. Себебі: жалған бетке енгізілген карта деректері алаяқтарға түседі.','Бұл жиі кездесетін айла. Себебі: жалған бетті ашудың өзі қауіпті болуы мүмкін, ал онда деректеріңізді сұрайды.','Жақсы таңдау. Сәлемдеме мәртебесін әрдайым ресми қосымшадан немесе сайттан тексеріңіз.']},
+ en:{t:'Suspicious link',d:'Unknown link for a payout or parcel delivery',from:'SMS · Unknown sender',
+  msg:'“Your parcel is on hold. **Open the link and pay 300 ₸ extra**, or **the parcel will be returned**: kz-post-pay.example”',
+  fl:['The link address is odd and does not look like an official site.','They ask for a small extra payment, urgently.'],
+  o:['Tap and pay, it is a small amount','Tap to have a look, but not pay','Not tap, and check the parcel in the delivery service’s official app or website'],
+  f:['This is a common trap. Here is why: card details typed into a fake page go to scammers.','This is a common trap. Here is why: even opening a fake page can be risky, and it asks for your details.','Good choice. Always check a parcel’s status in the official app or website.']},
+ safe:2}
+};
+
+/* ---------- state ---------- */
+var K_SAVE='safeclick_save',K_SEEN='safeclick_seen',K_LANG='safeclick_lang';
+var st={lang:'ru',mode:'self',save:null,more:false,seen:{},answers:{},confirm:false,deleted:false};
+function ls(fn){try{return fn();}catch(e){return null;}}
+(function init(){
+  if(ls(function(){return localStorage.getItem(K_SAVE);})==='yes'){
+    st.save='yes';
+    var l=ls(function(){return localStorage.getItem(K_LANG);});if(UI[l])st.lang=l;
+    var s=ls(function(){return JSON.parse(localStorage.getItem(K_SEEN)||'[]');});
+    if(Array.isArray(s))s.forEach(function(id){if(S[id])st.seen[id]=1;});
+  }
+})();
+function persist(){
+  if(st.save==='yes'){
+    ls(function(){localStorage.setItem(K_SAVE,'yes');localStorage.setItem(K_LANG,st.lang);localStorage.setItem(K_SEEN,JSON.stringify(Object.keys(st.seen)));});
+  }
+}
+function wipe(){ls(function(){localStorage.removeItem(K_SAVE);localStorage.removeItem(K_LANG);localStorage.removeItem(K_SEEN);});}
+
+/* ---------- helpers ---------- */
+function T(){return UI[st.lang];}
+function mk(s){return s.replace(/\*\*(.+?)\*\*/g,'<mark>$1</mark>');}
+function applyMode(){document.documentElement.classList.toggle('senior',st.mode==='senior');document.documentElement.lang=st.lang==='kz'?'kk':st.lang;}
+function langBar(){
+  return '<nav class="lang" aria-label="'+T().langLabel+'">'+['kz','ru','en'].map(function(l){
+    return '<button type="button" data-act="lang" data-v="'+l+'" aria-pressed="'+(st.lang===l)+'">'+l.toUpperCase()+'</button>';}).join('')+'</nav>';
+}
+function head(back){
+  var left=back?'<a class="icon-btn" href="'+back+'" aria-label="'+T().back+'">'+ic('back')+'</a>'
+    :'<a class="brand" href="#/"><span class="logo">'+ic('shield')+'</span><span>Safe Click</span></a>';
+  return '<header class="top">'+left+langBar()+'</header>';
+}
+function nav(cur){
+  var n=T().nav,h=['#/list','#/todo','#/data'],i=['book','help','folder'];
+  return '<nav class="bottom" aria-label="'+T().navLabel+'">'+h.map(function(href,k){
+    return '<a href="'+href+'"'+(cur===k?' aria-current="page"':'')+'>'+ic(i[k])+'<span>'+n[k]+'</span></a>';}).join('')+'</nav>';
+}
+function foot(){return '<footer class="foot small">'+T().foot+'</footer>';}
+
+/* ---------- views ---------- */
+function vHome(){
+  var t=T(),m=[['self',t.m1,'person'],['child',t.m2,'child'],['senior',t.m3,'elder']];
+  return '<div class="pad">'+head()+'<main class="stack" style="gap:1.3rem"><div class="stack" style="gap:.5rem"><h1 id="h" tabindex="-1">'+t.chooseT+'</h1><p class="sub">'+t.chooseS+'</p></div>'+
+    '<div class="stack">'+m.map(function(x){
+      return '<a class="item" href="#/privacy" data-act="mode" data-v="'+x[0]+'"><span class="row"><span class="badge">'+ic(x[2])+'</span><span><h2>'+x[1][0]+'</h2><p class="sub small">'+x[1][1]+'</p></span></span><span class="chev">'+ic('chev')+'</span></a>';}).join('')+
+    '</div></main>'+foot()+'</div>';
+}
+function vPrivacy(){
+  var t=T();
+  var status=st.save?'<p role="status" class="sub">'+(st.save==='yes'?t.yesMsg:t.noMsg)+'</p>':'<p role="status" class="sr"></p>';
+  return '<div class="pad">'+head('#/')+'<main class="stack" style="gap:1.3rem">'+
+    '<div class="stack" style="gap:.5rem"><h1 id="h" tabindex="-1">'+t.privT+'</h1><p class="sub">'+t.privS+'</p></div>'+
+    '<article class="card stack"><div class="row top"><span class="badge">'+ic('lock')+'</span><p>'+t.privMain+'</p></div>'+
+    '<ul class="list">'+[t.p1,t.p2,t.p3].map(function(x){return '<li>'+ic('check')+'<span>'+x+'</span></li>';}).join('')+'</ul></article>'+
+    '<section class="card stack" aria-labelledby="sq"><h2 id="sq">'+t.saveQ+'</h2><div class="grid2">'+
+    '<button type="button" class="btn second'+(st.save==='yes'?' sel':'')+'" data-act="save" data-v="yes" aria-pressed="'+(st.save==='yes')+'">'+t.yes+'</button>'+
+    '<button type="button" class="btn second'+(st.save==='no'?' sel':'')+'" data-act="save" data-v="no" aria-pressed="'+(st.save==='no')+'">'+t.no+'</button></div>'+status+'</section>'+
+    (st.more?'<div class="info" role="region" aria-label="'+t.lmT+'"><span>'+ic('info')+'</span><div class="stack" style="gap:.3rem"><h2>'+t.lmT+'</h2><p>'+t.lmB+'</p></div></div>':'')+
+    '<div class="stack"><a class="btn second" href="#/list">'+t.cont+'</a>'+
+    '<button type="button" class="btn second" data-act="more" aria-expanded="'+st.more+'">'+t.more+'</button></div></main>'+foot()+'</div>';
+}
+function vList(){
+  var t=T();
+  return '<div class="pad">'+head()+'<main class="stack" style="gap:1.3rem"><div class="stack" style="gap:.5rem"><h1 id="h" tabindex="-1">'+t.listT+'</h1><p class="sub">'+t.listS+'</p></div>'+
+    (st.mode==='child'?'<div class="info"><span>'+ic('info')+'</span><p>'+t.childNote+'</p></div>':'')+
+    '<div class="stack">'+ORDER.map(function(id){var s=S[id][st.lang];
+      return '<a class="item" href="#/s/'+id+'"><span class="row"><span class="badge">'+ic(ICON[id])+'</span><span><h2>'+s.t+'</h2><p class="sub small">'+s.d+'</p></span></span><span class="chev">'+ic('chev')+'</span></a>';}).join('')+
+    '</div></main></div>'+nav(0);
+}
+function vScenario(id){
+  if(!S[id])return vList();
+  var t=T(),s=S[id][st.lang],a=st.answers[id];
+  var flags=s.fl.map(function(x){return '<div class="flag" role="note"><span class="lab">'+ic('flag')+t.flag+'</span><span>'+x+'</span></div>';}).join('');
+  var opts=s.o.map(function(x,i){
+    var sel=(a===i);
+    return '<button type="button" class="choice" data-act="choice" data-id="'+id+'" data-v="'+i+'" aria-pressed="'+sel+'"><span>'+x+'</span>'+(sel?'<span class="yours">'+ic('check')+t.yours+'</span>':'')+'</button>';}).join('');
+  var fb=(a!==undefined)?'<div id="fb" tabindex="-1" role="status" aria-live="polite" class="info">'+ic('info')+'<p>'+s.f[a]+'</p></div>':'';
+  return '<div class="pad">'+head('#/list')+'<main class="stack" style="gap:1.3rem"><h1 id="h" tabindex="-1">'+s.t+'</h1>'+
+    '<section class="stack" aria-label="'+t.sample+'"><span class="sub small" style="font-weight:600">'+s.from+'</span>'+
+    '<div class="card stack"><div class="msg"><p>'+mk(s.msg)+'</p></div><div class="stack" style="gap:.6rem">'+flags+'</div></div></section>'+
+    '<section class="stack" aria-labelledby="q"><h2 id="q" class="h2big">'+t.q+'</h2><div class="stack" style="gap:.6rem">'+opts+'</div>'+fb+'</section>'+
+    '<a class="btn primary" href="#/todo">'+t.next+'</a></main></div>';
+}
+function vTodo(){
+  var t=T(),ics=['stop','phone','camera'];
+  return '<div class="pad">'+head()+'<main class="stack" style="gap:1.3rem"><div class="stack" style="gap:.5rem"><h1 id="h" tabindex="-1">'+t.todoT+'</h1><p class="sub">'+t.todoS+'</p></div>'+
+    '<div class="stack">'+t.st.map(function(x,i){return '<article class="card row top"><span class="badge">'+ic(ics[i])+'</span><div><h2>'+x[0]+'</h2><p class="sub">'+x[1]+'</p></div></article>';}).join('')+'</div>'+
+    '<section class="verified" aria-label="'+t.vcT+'"><div class="row" style="gap:.5rem">'+ic('verified')+'<h2>'+t.vcT+'</h2></div><p class="ph">[verified contact]</p><p>'+t.vcN+'</p></section>'+
+    '<a class="btn primary" href="#/data">'+t.toData+'</a></main></div>'+nav(1);
+}
+function vData(){
+  var t=T(),n=Object.keys(st.seen).length,total=ORDER.length;
+  var txt=st.deleted?t.deleted:(st.save==='yes'?t.sumSaved:t.sumNot).replace('{n}',n).replace('{t}',total);
+  return '<div class="pad">'+head()+'<main class="stack" style="gap:1.3rem"><h1 id="h" tabindex="-1">'+t.dataT+'</h1>'+
+    '<article class="card stack"><div class="row top"><span class="badge">'+ic('lock')+'</span><p role="status" aria-live="polite">'+txt+'</p></div><p class="sub small" style="border-top:1px solid var(--outline);padding-top:.8rem">'+t.sumNote+'</p></article>'+
+    '<div class="stack"><a class="btn primary" href="#/list">'+t.backList+'</a>'+
+    '<button type="button" class="btn danger" data-act="del">'+ic('trash')+'<span>'+t.del+'</span></button></div></main></div>'+nav(2)+
+    '<div class="overlay" id="ov" '+(st.confirm?'':'hidden')+'><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="cm"><p id="cm">'+t.confirm+'</p><div class="grid2">'+
+    '<button type="button" class="btn danger" data-act="delok">'+t.confirmDel+'</button><button type="button" class="btn second" id="cx" data-act="delno">'+t.cancel+'</button></div></div></div>';
+}
+
+/* ---------- router ---------- */
+var app=document.getElementById('app'),lastRoute='';
+function route(){var h=(location.hash||'#/').slice(2).split('/');return {v:h[0]||'home',id:h[1]};}
+function render(opts){
+  opts=opts||{};
+  var r=route(),y=window.scrollY,html;
+  applyMode();
+  if(r.v!=='data')st.deleted=false;
+  switch(r.v){
+    case 'privacy':html=vPrivacy();break;
+    case 'list':html=vList();break;
+    case 's':html=vScenario(r.id);break;
+    case 'todo':html=vTodo();break;
+    case 'data':html=vData();break;
+    default:html=vHome();
+  }
+  app.innerHTML=html;
+  document.title='Safe Click';
+  var key=r.v+'/'+(r.id||'');
+  if(key!==lastRoute){lastRoute=key;window.scrollTo(0,0);var h=document.getElementById('h');if(h)h.focus({preventScroll:true});}
+  else{window.scrollTo(0,y);}
+  if(opts.focus){var el=document.querySelector(opts.focus);if(el)el.focus({preventScroll:opts.noScroll!==false});}
+}
+window.addEventListener('hashchange',function(){render();});
+
+/* ---------- events (delegation) ---------- */
+app.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b)return;
+  var act=b.getAttribute('data-act'),v=b.getAttribute('data-v');
+  if(act==='lang'){st.lang=v;persist();render({focus:'[data-act="lang"][data-v="'+v+'"]'});}
+  else if(act==='mode'){st.mode=v;}
+  else if(act==='save'){
+    if(v==='yes'){st.save='yes';persist();}
+    else{st.save='no';wipe();}
+    render({focus:'[data-act="save"][data-v="'+v+'"]'});
+  }
+  else if(act==='more'){st.more=!st.more;render({focus:'[data-act="more"]'});}
+  else if(act==='choice'){
+    var id=b.getAttribute('data-id');st.answers[id]=parseInt(v,10);st.seen[id]=1;persist();
+    render({focus:'#fb',noScroll:false});
+  }
+  else if(act==='del'){st.confirm=true;render({focus:'#cx'});}
+  else if(act==='delno'){st.confirm=false;render({focus:'[data-act="del"]'});}
+  else if(act==='delok'){
+    wipe();st.seen={};st.answers={};st.save=null;st.deleted=true;st.confirm=false;
+    render({focus:'[data-act="del"]'});
+  }
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&st.confirm){st.confirm=false;render({focus:'[data-act="del"]'});}
+});
+
+render();
+})();
+</script>
+</body>
+</html>
